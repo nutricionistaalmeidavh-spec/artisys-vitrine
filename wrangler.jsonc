@@ -1,8 +1,10 @@
 {
   "name": "artisys-vitrine",
+  "main": "src/index.js",
   "compatibility_date": "2026-12-01",
   "assets": {
-    "directory": "./public"
+    "directory": "./public",
+    "binding": "ASSETS"
   },
   "routes": [
     { "pattern": "artisys.dev/vitrine", "zone_name": "artisys.dev" },

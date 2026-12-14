@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Exemplos de agenda — Clínica de Psicologia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,650&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f7f2e9;color:#24352c}
+header{background:linear-gradient(135deg,#1e3a2f,#2f5d4a);color:#f7f2e9;padding:44px 20px 34px}
+.wrap{max-width:1180px;margin:auto;padding:0 18px}
+h1{font-family:Fraunces,serif;font-size:clamp(32px,5vw,54px);margin:0 0 10px;line-height:1.05}
+.sub{opacity:.88;max-width:720px;line-height:1.6}
+.badge{display:inline-block;background:#e9dcc3;color:#24352c;padding:6px 12px;border-radius:999px;font-size:12px;font-weight:700;margin:14px 8px 0 0}
+nav{position:sticky;top:0;background:rgba(255,250,240,.93);backdrop-filter:blur(8px);z-index:5;border-bottom:1px solid #e5d9c3;padding:10px 0;overflow:auto;white-space:nowrap}
+nav a{color:#2f5d4a;text-decoration:none;font-weight:600;font-size:13px;margin-right:18px}
+section{padding:38px 0 8px}h2{font-family:Fraunces,serif;font-size:30px;margin:0 0 6px}
+.use{color:#5a6b60;line-height:1.6;max-width:780px;margin:0 0 18px}
+.card{background:#fffdf8;border:1px solid #e7dbc4;border-radius:22px;padding:18px;box-shadow:0 14px 34px rgba(58,47,26,.08);overflow:auto}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700}
+.ok{background:#dcefe2;color:#23613f}.wait{background:#f6e7c8;color:#8a5a12}.now{background:#dbe7f5;color:#24507e}.miss{background:#f5d9d4;color:#8c3527}.done{background:#e7e2d6;color:#5c5546}
+.week{display:grid;grid-template-columns:52px repeat(5,minmax(130px,1fr));gap:8px;min-width:760px}
+.wh{font-weight:700;text-align:center;padding:8px}.wh small{display:block;color:#7a877e;font-weight:500}
+.time{color:#7a877e;font-size:12px;text-align:right;padding-top:8px}
+.slot{min-height:64px;border:1px dashed #e0d3b8;border-radius:14px;padding:6px;background:#fbf7ee}
+.ev{border-radius:12px;padding:8px 10px;font-size:12px;line-height:1.35;color:#fff;margin-bottom:6px}.ev b{display:block;font-size:13px}
+.kan{display:grid;grid-template-columns:repeat(5,minmax(190px,1fr));gap:12px;min-width:980px}
+.kan8{display:grid;grid-template-columns:repeat(4,minmax(200px,1fr));gap:12px;min-width:880px}
+.col{background:#f3ecdc;border-radius:18px;padding:12px;min-height:260px}
+.col h3{margin:2px 4px 12px;font-size:14px}.col h3 .n{float:right;background:#fff;border-radius:999px;padding:1px 8px}
+.kcard{background:#fff;border-radius:14px;padding:12px;margin-bottom:10px;box-shadow:0 5px 14px rgba(0,0,0,.06);cursor:grab;border-left:5px solid #3d7a5c}
+.kcard b{display:block}.kcard small{color:#718074;line-height:1.5;display:block;margin-top:3px}
+.kcard .row{display:flex;justify-content:space-between;align-items:center;margin-top:9px;font-weight:700;font-size:13px}
+.col.over{outline:2px dashed #2f5d4a}
+.tl{max-width:760px;margin:auto;position:relative;padding-left:86px}
+.tl:before{content:"";position:absolute;left:70px;top:8px;bottom:8px;width:2px;background:#d9cbaa}
+.titem{position:relative;background:#fff;border:1px solid #e7dbc4;border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.titem:before{content:"";position:absolute;left:-23px;top:20px;width:12px;height:12px;border-radius:50%;background:#2f5d4a;border:3px solid #f7f2e9}
+.th{position:absolute;left:-86px;top:16px;width:58px;text-align:right;font-weight:700}
+.titem small{color:#718074}
+.avatar{width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-weight:700;margin-right:8px;vertical-align:middle}
+.month{display:grid;grid-template-columns:1.5fr 1fr;gap:18px;min-width:760px}
+.mgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.day{border:1px solid #e7dbc4;border-radius:12px;min-height:72px;padding:8px;background:#fff;cursor:pointer}
+.day.sel{border-color:#2f5d4a;background:#eaf2ec}
+.dots{margin-top:8px}.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:3px;background:#3d7a5c}
+.bar{height:6px;background:#eee2ca;border-radius:99px;margin-top:8px}.bar i{display:block;height:100%;background:#3d7a5c;border-radius:99px}
+.group{max-width:820px;margin:auto}.group h3{font-family:Fraunces,serif}
+.li{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #e7dbc4;border-radius:16px;padding:14px;margin-bottom:10px}
+.li .when{background:#eaf2ec;border-radius:12px;padding:8px 10px;text-align:center;font-weight:700;min-width:74px}
+.li small{color:#718074;display:block}.li .grow{flex:1}
+footer{padding:42px 0 60px;color:#718074;line-height:1.6}
+@media(max-width:700px){.month{grid-template-columns:1fr;min-width:0}.tl{padding-left:64px}.tl:before{left:50px}.th{left:-64px;width:42px;font-size:12px}.titem:before{left:-21px}}
+</style></head><body>
+<header><div class="wrap"><h1>Como pode ser a agenda da clínica</h1><p class="sub">Seis jeitos de enxergar as sessões, com pacientes fictícios. Clique, arraste os cards do kanban e compare: cada modelo serve para um momento do dia.</p><span class="badge">Demonstração · dados fictícios</span><span class="badge">Sessões de 50 min</span><span class="badge">8 psicólogos, sem limite</span></div></header>
+<nav><div class="wrap"><a href="#semanal">1 · Semanal</a><a href="#kanban-status">2 · Kanban do dia</a><a href="#timeline">3 · Linha do tempo</a><a href="#kanban-psi">4 · Por psicólogo</a><a href="#mensal">5 · Mensal</a><a href="#lista">6 · Lista inteligente</a></div></nav>
+<main class="wrap">
+<section id="semanal"><h2>1. Calendário semanal em grade</h2><p class="use"><b>Quando faz sentido:</b> planejar a semana e enxergar buracos livres. Cada cor é um psicólogo; perfeito para remanejar paciente de horário sem bater cabeça.</p><div class="card"><div class="week" id="week"></div></div></section>
+<section id="kanban-status"><h2>2. Kanban por status do dia</h2><p class="use"><b>Quando faz sentido:</b> recepção tocando o dia de hoje. Arraste um card de coluna: a paciente confirmou, entrou, terminou ou faltou. É o modelo mais fácil de aprender.</p><div class="card"><div class="kan" id="kan"></div></div></section>
+<section id="timeline"><h2>3. Linha do tempo do dia</h2><p class="use"><b>Quando faz sentido:</b> o psicólogo olhando o próprio dia no celular, entre uma sessão e outra. Simples, grande e sem distração.</p><div class="card"><div class="tl" id="tl"></div></div></section>
+<section id="kanban-psi"><h2>4. Kanban por psicólogo</h2><p class="use"><b>Quando faz sentido:</b> recepção e gestão enxergando a clínica inteira de uma vez: quem está atendendo, quem tem horário livre e onde encaixar uma urgência. Sigilo mantido: aparece horário e status, prontuário só do dono.</p><div class="card"><div class="kan8" id="kan8"></div></div></section>
+<section id="mensal"><h2>5. Calendário mensal com ocupação</h2><p class="use"><b>Quando faz sentido:</b> olhar o mês, férias, feriados e dias lotados. Clique num dia e veja as sessões dele ao lado.</p><div class="card"><div class="month"><div class="mgrid" id="mgrid"></div><div><h3 id="dayTitle" style="font-family:Fraunces,serif;margin-top:0">14 de dezembro</h3><div id="dayList"></div></div></div></div></section>
+<section id="lista"><h2>6. Lista inteligente</h2><p class="use"><b>Quando faz sentido:</b> estilo app moderno, para quem vive no celular. Agrupa Hoje, Amanhã e Esta semana, com confirmação em um toque.</p><div class="card"><div class="group" id="smart"></div></div></section>
+</main>
+<footer><div class="wrap">Exemplos de interface com dados fictícios, feitos para escolher o modelo. Na entrega, a clínica pode ter mais de um: por exemplo, kanban do dia para a recepção e linha do tempo para cada psicólogo, tudo na mesma base de dados.</div></footer>
+<script>
+const psi=[["Dra. Marina","#3d7a5c"],["Dr. Rafael","#b06a45"],["Dra. Camila","#5b7fa6"],["Dr. Thiago","#8a6aa8"],["Dra. Beatriz","#c2a15a"],["Dr. Lucas","#4a8a8a"],["Dra. Fernanda","#a85b7a"],["Dr. André","#6a7a4a"]];
+const pac=["Ana Paula S.","Carlos M.","Juliana R.","Pedro H.","Mariana L.","Felipe T.","Larissa C.","Bruno A.","Camila D.","Renata F.","Diego P.","Vanessa O."];
+const st=[["ok","Confirmada"],["wait","A confirmar"],["now","Em atendimento"],["done","Realizada"],["miss","Falta"]];
+const money=v=>"R$ "+v+",00";
+const days=[["Seg","14"],["Ter","15"],["Qua","16"],["Qui","17"],["Sex","18"]],hours=["08:00","09:00","10:00","11:00","14:00","15:00","16:00","17:00"];
+let w='<div></div>'+days.map(d=>`<div class="wh">${d[0]}<small>${d[1]} dez</small></div>`).join('');
+hours.forEach((h,hi)=>{w+=`<div class="time">${h}</div>`;days.forEach((d,di)=>{const n=(hi*3+di*7)%5;let ev='';if(n<3){const p=psi[(hi+di)%8];ev=`<div class="ev" style="background:${p[1]}"><b>${pac[(hi*2+di)%12]}</b>${h} · 50 min<br>${p[0]}</div>`}w+=`<div class="slot">${ev}</div>`})});
+document.getElementById('week').innerHTML=w;
+const cols=["A confirmar","Confirmadas","Em atendimento","Realizadas","Faltas"];
+document.getElementById('kan').innerHTML=cols.map((c,ci)=>{
+ let cards='';const q=ci==2?2:3;for(let i=0;i<q;i++){const p=psi[(ci+i)%8];cards+=`<div class="kcard" draggable="true" style="border-left-color:${p[1]}"><b>${pac[(ci*3+i)%12]}</b><small>${p[0]} · sessão semanal</small><div class="row"><span>${8+ci+i}:00</span><span>${money(150+((ci+i)%3)*30)}</span></div></div>`}
+ return `<div class="col" data-col><h3>${c} <span class="n">${q}</span></h3>${cards}</div>`}).join('');
+let drag=null;document.querySelectorAll('.kcard').forEach(c=>{c.ondragstart=()=>drag=c});
+document.querySelectorAll('[data-col]').forEach(col=>{col.ondragover=e=>{e.preventDefault();col.classList.add('over')};col.ondragleave=()=>col.classList.remove('over');col.ondrop=()=>{col.classList.remove('over');if(drag)col.appendChild(drag)}});
+document.getElementById('tl').innerHTML=hours.slice(0,6).map((h,i)=>{const s=st[i<2?3:i==2?2:i==3?0:1];return `<div class="titem"><span class="th">${h}</span><b>${pac[i]}</b> <span class="pill ${s[0]}">${s[1]}</span><br><small>Sessão de 50 min · ${money(180)} · ${i%2?'Online':'Presencial, sala 2'}</small></div>`}).join('');
+document.getElementById('kan8').innerHTML=psi.map((p,pi)=>{
+ let cards='';for(let i=0;i<3;i++){const s=st[(pi+i)%5];cards+=`<div class="kcard" style="border-left-color:${p[1]}"><b>${pac[(pi*2+i)%12]}</b><small>${8+i*2+(pi%2)}:00 · 50 min</small><div class="row"><span class="pill ${s[0]}">${s[1]}</span><span>${money(150+(pi%3)*30)}</span></div></div>`}
+ return `<div class="col"><h3><span class="avatar" style="background:${p[1]}">${p[0].replace(/Dra?\. /,'')[0]}</span>${p[0]}</h3>${cards}</div>`}).join('');
+let mg=["D","S","T","Q","Q","S","S"].map(d=>`<div class="wh">${d}</div>`).join('');
+for(let d=1;d<=31;d++){const occ=(d*37)%100;mg+=`<div class="day ${d==14?'sel':''}" onclick="pickDay(${d},this)"><b>${d}</b><div class="dots">${'<span class="dot"></span>'.repeat(1+d%4)}</div><div class="bar"><i style="width:${occ}%"></i></div><small>${Math.round(occ/4)} sessões</small></div>`}
+document.getElementById('mgrid').innerHTML=mg;
+function daySessions(d){return [0,1,2,3].map(i=>`<div class="li"><div class="when">${8+i*2}:00</div><div class="grow"><b>${pac[(d+i)%12]}</b><small>${psi[(d+i)%8][0]} · 50 min · ${money(180)}</small></div><span class="pill ${st[i%3][0]}">${st[i%3][1]}</span></div>`).join('')}
+document.getElementById('dayList').innerHTML=daySessions(14);
+window.pickDay=(d,el)=>{document.querySelectorAll('.day').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');document.getElementById('dayTitle').textContent=d+' de dezembro';document.getElementById('dayList').innerHTML=daySessions(d)};
+document.getElementById('smart').innerHTML=[["Hoje · segunda, 14 dez",0],["Amanhã · terça, 15 dez",4],["Esta semana",8]].map(g=>`<h3>${g[0]}</h3>`+[0,1,2].map(i=>{const idx=g[1]+i;return `<div class="li"><div class="when">${9+i*2}:00<small>50 min</small></div><div class="grow"><b>${pac[idx%12]}</b><small>${psi[idx%8][0]} · ${money(180)} · ${idx%2?'Online':'Presencial'}</small></div><span class="pill ${st[idx%3][0]}">${st[idx%3][1]}</span></div>`}).join('')).join('');
+</script></body></html>

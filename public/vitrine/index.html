@@ -1264,5 +1264,40 @@ document.querySelectorAll("[data-icon]").forEach(function(el){
 renderCats();
 renderGrid();
 </script>
+<script>
+/* Medição first-party da Vitrine ArtiSys (/vitrine): contadores diários agregados
+   no painel Marketing e SEO, sem cookie, UTM ou identificação de visitante.
+   Origem separada de /links e do catálogo /sistemas/. Nunca bloqueia a navegação. */
+(function(){
+  "use strict";
+  if(location.pathname!=="/vitrine"&&location.pathname!=="/vitrine/"&&location.pathname!=="/vitrine/index.html")return;
+  var endpoint="/api/marketing/metrics";
+  function record(event){
+    var body=JSON.stringify(event);
+    try{
+      if(typeof navigator.sendBeacon==="function"&&navigator.sendBeacon(endpoint,new Blob([body],{type:"text/plain;charset=UTF-8"})))return;
+      void fetch(endpoint,{method:"POST",mode:"same-origin",credentials:"omit",keepalive:true,
+        referrerPolicy:"no-referrer",headers:{"content-type":"text/plain;charset=UTF-8"},body:body}).catch(function(){});
+    }catch(e){/* Medição nunca interfere na página. */}
+  }
+  record({type:"view",product:"vitrine"});
+  document.addEventListener("click",function(event){
+    var el=event.target;
+    if(!(el instanceof Element))return;
+    var anchor=el.closest("a[href]");
+    if(!anchor)return;
+    var host;
+    try{host=new URL(anchor.href,location.href).hostname.toLowerCase();}catch(e){return;}
+    var destination="";
+    if(host==="wa.me"||host==="api.whatsapp.com"||host==="web.whatsapp.com")destination="whatsapp";
+    else if(host==="github.com")destination="github";
+    else if(host==="kit.artisys.dev"||host==="gumroad.com"||host.endsWith(".gumroad.com")||
+            host==="hotmart.com"||host.endsWith(".hotmart.com"))destination="produto-artisys";
+    if(!destination)return;
+    record({type:"site_click",product:"vitrine",destination:destination});
+    if(destination==="whatsapp")record({type:"whatsapp_click",product:"vitrine",cta:"botao-vitrine"});
+  },{capture:true});
+})();
+</script>
 </body>
 </html>

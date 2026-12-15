@@ -11,6 +11,8 @@
     { "pattern": "artisys.dev/vitrine", "zone_name": "artisys.dev" },
     { "pattern": "artisys.dev/vitrine/*", "zone_name": "artisys.dev" },
     { "pattern": "artisys.dev/previa", "zone_name": "artisys.dev" },
-    { "pattern": "artisys.dev/previa/*", "zone_name": "artisys.dev" }
+    { "pattern": "artisys.dev/previa/*", "zone_name": "artisys.dev" },
+    { "pattern": "artisys.dev/advocacia", "zone_name": "artisys.dev" },
+    { "pattern": "artisys.dev/advocacia/*", "zone_name": "artisys.dev" }
   ]
 }

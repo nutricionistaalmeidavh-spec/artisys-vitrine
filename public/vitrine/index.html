@@ -264,7 +264,7 @@ footer a{padding:6px 0}
         <div class="step"><h3>Sistemas gratuitos, direto da fonte</h3>
           <p>Os sistemas open source vêm com selo verde, licença conferida e link direto para o projeto no GitHub. Você baixa direto da fonte oficial, no seu ritmo, e usa conforme as regras da licença indicada no card.</p></div>
         <div class="step"><h3>Produtos ArtiSys, com preço visível</h3>
-          <p>Os cards azul-escuros são os produtos desenvolvidos pela ArtiSys, com o preço ou a condição logo no card. A compra é feita com segurança pela Hotmart ou pelo Gumroad, com as opções de pagamento e a política de reembolso de cada plataforma.</p></div>
+          <p>Os cards azul-escuros são os produtos desenvolvidos pela ArtiSys, com o preço ou a condição logo no card. Os kits são comprados pela Hotmart ou pelo Gumroad, com as opções de pagamento e a política de reembolso de cada plataforma. Os sistemas, direto com a gente pelo WhatsApp.</p></div>
         <div class="step"><h3>Adaptado para a sua empresa</h3>
           <p>Encontrou um sistema que faz sentido, mas precisa de ajustes para a rotina da sua empresa? Fale com a gente pelo WhatsApp no botão “Quero adaptado para minha empresa” e conte o que você precisa. Começamos com um diagnóstico gratuito de 15 minutos, sem compromisso.</p></div>
       </div>
@@ -303,9 +303,9 @@ footer a{padding:6px 0}
       <details><summary>E se eu quiser o sistema adaptado para a minha empresa?</summary>
         <p>Dá para adaptar: sua logo, seus campos, suas regras, relatórios do seu jeito. O caminho é um diagnóstico gratuito de 15 minutos para entender seu processo e te passar uma proposta fechada, sem compromisso. <a href="https://wa.me/5516982338805?text=Ol%C3%A1!%20Quero%20um%20sistema%20adaptado%20para%20minha%20empresa.%20Podemos%20agendar%20o%20diagn%C3%B3stico%20gratuito%3F" target="_blank" rel="noopener">Agendar pelo WhatsApp</a>.</p></details>
       <details><summary>Os produtos da ArtiSys têm mensalidade?</summary>
-        <p>Não. O Kit ArtiSys, o Kit DOIA e o PDV Nexus são de pagamento único: você paga uma vez e usa. O Obra na Mão é uma licença anual, também sem mensalidade. O preço de cada um está no card e na página do produto, e o pagamento é feito na Hotmart ou no Gumroad, com as formas de pagamento e a política de reembolso dessas plataformas.</p></details>
+        <p>Não. O Kit ArtiSys, o Kit DOIA e o PDV Nexus são de pagamento único: você paga uma vez e usa. O Obra na Mão é uma licença anual, também sem mensalidade. O preço de cada um está no card e na página do produto, e os kits são pagos na Hotmart ou no Gumroad, com as formas de pagamento e a política de reembolso dessas plataformas. Os sistemas você compra direto com a gente, pelo WhatsApp.</p></details>
       <details><summary>Comprei. Como recebo o produto?</summary>
-        <p>Logo depois da confirmação do pagamento, a Hotmart ou o Gumroad envia o acesso para o e-mail que você usou na compra, com o link para baixar o material ou o sistema. Não achou o e-mail? Olha a caixa de spam e, se mesmo assim não estiver lá, chama a gente no <a href="https://wa.me/5516982338805?text=Ol%C3%A1!%20Comprei%20um%20produto%20ArtiSys%20e%20n%C3%A3o%20recebi%20o%20acesso.%20Pode%20me%20ajudar%3F" target="_blank" rel="noopener">WhatsApp</a> com o comprovante que resolvemos.</p></details>
+        <p>Os sistemas a gente entrega pelo WhatsApp. No caso dos kits, logo depois da confirmação do pagamento, a Hotmart ou o Gumroad envia o acesso para o e-mail que você usou na compra, com o link para baixar o material ou o sistema. Não achou o e-mail? Olha a caixa de spam e, se mesmo assim não estiver lá, chama a gente no <a href="https://wa.me/5516982338805?text=Ol%C3%A1!%20Comprei%20um%20produto%20ArtiSys%20e%20n%C3%A3o%20recebi%20o%20acesso.%20Pode%20me%20ajudar%3F" target="_blank" rel="noopener">WhatsApp</a> com o comprovante que resolvemos.</p></details>
       <details><summary>Tem suporte se eu travar em alguma coisa?</summary>
         <p>Nos produtos da ArtiSys, sim: suporte direto com a gente pelo WhatsApp. Já nos sistemas gratuitos de terceiros, o suporte oficial é da comunidade de cada projeto, nos canais indicados na página deles. Se você contratou a instalação ou a adaptação com a ArtiSys, o suporte desse serviço é com a gente.</p></details>
       <details><summary>Posso usar um sistema gratuito na minha empresa, comercialmente?</summary>
@@ -727,7 +727,8 @@ var ITEMS = [
   long:"O PDV próprio da ArtiSys para quem não quer montar sistema a partir de peças: frente de caixa, controle de estoque e gestão comercial num pacote só, com pagamento único e sem mensalidade.",
   features:["Frente de caixa rápida","Estoque e cadastro de produtos","Gestão comercial do dia a dia","Pagamento único, sem mensalidade"],
   license:"Produto ArtiSys", price:"R$ 39,90", priceNote:"pagamento único",
-  buy:"https://nutrialmeida.gumroad.com", buyLabel:"Comprar na loja ArtiSys"},
+  buy:null, buyLabel:"Comprar pelo WhatsApp", waMsg:"Olá! Vi o PDV Nexus na Vitrine ArtiSys por R$ 39,90 e quero comprar.",
+  nota:"Produto próprio da ArtiSys, com pagamento único e sem mensalidade. A compra é combinada direto com a gente pelo WhatsApp."},
  {id:"erpnext", type:"free", cat:"estoque", name:"ERPNext", mono:"ER", color:"#7b2bff",
   short:"ERP completo e gratuito: estoque, vendas, compras, financeiro e RH numa plataforma só.",
   long:"Um dos ERPs open source mais completos que existem. Cobre estoque, vendas, compras, contabilidade, manufatura e RH. É sistema para empresa que cresceu além da planilha e não quer pagar licença por usuário.",
@@ -1116,11 +1117,11 @@ function openDetail(id){
     ctas = '<a class="btn btn-blue" href="'+i.buy+'" target="_blank" rel="noopener">'+esc(i.buyLabel)+' ↗</a>'
       + '<a class="btn btn-green" href="'+waLink("Olá! Vi o "+i.name+" na Vitrine ArtiSys e quero tirar uma dúvida antes de comprar.")+'" target="_blank" rel="noopener">Tirar dúvida no WhatsApp</a>';
   } else {
-    ctas = '<a class="btn btn-green" href="'+waLink("Olá! Vi o "+i.name+" na Vitrine ArtiSys e quero o diagnóstico gratuito de 15 min para minha empresa.")+'" target="_blank" rel="noopener">'+esc(i.buyLabel)+'</a>';
+    ctas = '<a class="btn btn-green" href="'+waLink(i.waMsg || "Olá! Vi o "+i.name+" na Vitrine ArtiSys e quero o diagnóstico gratuito de 15 min para minha empresa.")+'" target="_blank" rel="noopener">'+esc(i.buyLabel)+'</a>';
   }
   var note = i.type==="free"
     ? "Sistema gratuito mantido pela comunidade do projeto. A ArtiSys indica e confere a licença, mas o suporte é da comunidade, ou nosso, se você quiser ele adaptado e instalado na sua empresa."
-    : (i.buy ? "Produto próprio da ArtiSys, com pagamento único e sem mensalidade. A compra acontece no checkout oficial (Hotmart/Gumroad), com a política de reembolso da plataforma." : "Produto próprio da ArtiSys, com licença anual e sem mensalidade.");
+    : i.nota ? i.nota : (i.buy ? "Produto próprio da ArtiSys, com pagamento único e sem mensalidade. A compra acontece no checkout oficial (Hotmart/Gumroad), com a política de reembolso da plataforma." : "Produto próprio da ArtiSys, com licença anual e sem mensalidade.");
   sheet.innerHTML =
       '<div class="sheet-cover">'+coverHTML(i)+badge
     + '<span class="lic-chip">'+(i.type==="free"?"Licença "+esc(i.license):"Produto ArtiSys")+'</span></div>'

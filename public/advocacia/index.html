@@ -20,8 +20,10 @@
 <meta name="twitter:title" content="Site e Sistema para Advogados | ArtiSys">
 <meta name="twitter:description" content="Tecnologia para advogados e escritórios pequenos: site jurídico, prazos, gestão, documentos e portal do cliente.">
 <meta name="twitter:image" content="https://artisys.dev/vitrine/og-vitrine-artisys.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" href="/fonts/rethink-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- /marca.css, fonte e imagens /images/home/ são do site principal (repositório OBRANAMAOCOMERCIAL), no mesmo domínio. -->
+<link rel="stylesheet" href="/marca.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -76,88 +78,115 @@
 }
 </script>
 <style>
-:root{--navy:#01104b;--navy2:#021a66;--violet:#7b2bff;--violet2:#b18cff;--ink:#0a1440;--muted:#5b657d;--paper:#f7f8fc;--line:rgba(23,32,58,.12);--green:#128c4b}
-*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
-body{font-family:Inter,system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.65}
-.wrap{max-width:1120px;margin:0 auto;padding:0 1.4rem}
-header{position:sticky;top:0;z-index:20;background:rgba(1,16,75,.96);color:#fff}
-nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.9rem 0}
-.logo{display:flex;align-items:center;gap:.7rem;text-decoration:none;color:#fff;font-family:Archivo,sans-serif;font-weight:900;font-size:1.25rem}
-.logo .a{width:42px;height:42px;border-radius:11px;object-fit:cover;display:block;box-shadow:0 0 0 1px rgba(2,101,254,.55),0 4px 14px rgba(2,101,254,.5)}
-.logo small{display:block;font-family:Inter,sans-serif;font-weight:600;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--violet2)}
-.nav-links{display:flex;gap:1.4rem;font-size:.93rem;font-weight:600}
-.nav-links a{color:#dbe2f5;text-decoration:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:var(--violet);color:#fff;font-weight:700;padding:.9rem 1.6rem;border-radius:999px;text-decoration:none;border:1px solid var(--violet)}
-.btn-wa{background:var(--green);border-color:var(--green)}
-.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
-.btn-card{background:#fff;color:var(--violet);border-color:rgba(123,43,255,.35);padding:.7rem 1.3rem;font-size:.93rem}
-.hero{background:radial-gradient(circle at 85% 0%,rgba(123,43,255,.45),transparent 42%),linear-gradient(150deg,var(--navy),var(--navy2));color:#fff}
-.hero .wrap{padding:4.5rem 1.4rem 4rem;max-width:900px;text-align:center}
-.eyebrow{display:inline-block;color:var(--violet2);font-weight:700;text-transform:uppercase;letter-spacing:.16em;font-size:.76rem;border:1px solid rgba(177,140,255,.45);padding:.35rem .9rem;border-radius:999px}
-h1{font-family:Archivo,sans-serif;font-size:clamp(2rem,5vw,3.3rem);line-height:1.12;margin:1.3rem 0 1rem;font-weight:900}
-h1 .hl{color:var(--violet2)}
-.hero p{color:#ccd5ee;font-size:1.12rem;max-width:720px;margin:0 auto 2rem}
-.hero-cta{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
-section{padding:4rem 0}
-h2{font-family:Archivo,sans-serif;font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.2;font-weight:800;margin-bottom:.8rem}
-.lead{color:var(--muted);max-width:760px;margin-bottom:2.4rem;font-size:1.05rem}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.4rem}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.9rem;display:flex;flex-direction:column;gap:.7rem}
-.card .tag{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--violet)}
-.card h3{font-family:Archivo,sans-serif;font-size:1.28rem;line-height:1.3}
-.card p{color:var(--muted);font-size:.98rem}
-.card ul{list-style:none;padding:0;display:grid;gap:.4rem;color:var(--ink);font-size:.95rem}
-.card li::before{content:"✓ ";color:var(--violet);font-weight:800}
-.card .actions{margin-top:auto;padding-top:.8rem;display:flex;gap:.7rem;flex-wrap:wrap}
-.dores{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.dores ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem}
-.dores li{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.3rem}
-.dores strong{display:block;margin-bottom:.3rem}
-.dores span{color:var(--muted);font-size:.95rem}
-.como ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.4rem;list-style:none;padding:0;counter-reset:passo}
-.como li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:1.6rem}
-.como li::before{counter-increment:passo;content:counter(passo);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--violet);color:#fff;font-weight:800;margin-bottom:.9rem}
-.como strong{display:block;margin-bottom:.35rem}
-.como span{color:var(--muted);font-size:.95rem}
-.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.4rem;margin-bottom:.9rem}
-.faq summary{font-weight:700;cursor:pointer}
-.faq p{color:var(--muted);margin-top:.6rem}
-.cta-final{background:radial-gradient(circle at 15% 0%,rgba(123,43,255,.4),transparent 40%),linear-gradient(150deg,var(--navy),var(--navy2));color:#fff;text-align:center}
-.cta-final p{color:#ccd5ee;max-width:640px;margin:0 auto 2rem}
-footer{background:var(--navy);color:#aeb9d8;padding:2.2rem 0;font-size:.92rem}
-footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-footer a{color:#dbe2f5}
-@media(max-width:720px){.nav-links{display:none}.hero .wrap{padding:3.2rem 1.4rem}}
+/* Mesma direção da página inicial, na cor do ramo Advocacia. */
+:root{--fundo:#efe5d3;--ramo:#7a5418}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--tinta);font:400 18px/1.5 var(--fonte)}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3{font-weight:800;letter-spacing:-.028em;text-wrap:balance}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+.pular{position:absolute;left:16px;top:-80px;z-index:9;padding:12px 18px;border-radius:10px;background:var(--tinta);color:#fff}
+.pular:focus{top:12px}
+.wrap{width:100%;max-width:1280px;margin-inline:auto;padding-inline:clamp(20px,4vw,40px)}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding-block:18px}
+header nav{display:flex;flex-wrap:wrap;gap:0 clamp(14px,1.7vw,24px);font-size:clamp(15px,1.2vw,17px);font-weight:500}
+header nav a{padding:10px 0;text-decoration:none}
+header nav a:hover{text-decoration:underline;text-underline-offset:5px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:8px 24px;border:2px solid var(--tinta);border-radius:14px;font-weight:700;text-align:center;text-decoration:none}
+.btn:hover{background:var(--tinta);color:#fff}
+.cheio{background:var(--tinta);color:#fff}
+.cheio:hover{border-color:#1c2f5e;background:#1c2f5e}
+
+.hero-painel{overflow:hidden;display:flex;flex-wrap:wrap;margin-top:clamp(8px,1.4vw,20px);border-radius:28px;background:var(--fundo)}
+.hero-texto{flex:1.1 1 440px;min-width:0;padding:clamp(26px,4vw,52px)}
+.hero-texto h1{font-size:clamp(38px,4.6vw,66px);line-height:1}
+.hero-texto p{max-width:46ch;margin:20px 0 26px;font-size:20px;line-height:1.45;color:#2f3b59}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px}
+.hero-tela{flex:1 1 440px;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(0px,4vw,52px) 0 0 clamp(20px,3vw,40px)}
+.hero-tela figcaption{margin-bottom:12px;padding-right:20px;font-size:16px;color:#2f3b59}
+.hero-tela img{width:100%;height:auto;aspect-ratio:8/5;object-fit:cover;object-position:left top;border-radius:16px 0 0;box-shadow:0 18px 50px rgb(10 23 52/.22)}
+
+section{padding-block:clamp(52px,6.4vw,92px)}
+section h2{max-width:20ch;font-size:clamp(34px,4.4vw,60px);line-height:1.02}
+.lead{max-width:58ch;margin-top:16px;font-size:20px;line-height:1.45;color:var(--apoio)}
+.dores ul,.como ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:28px 48px;margin-top:36px}
+.dores li,.como li{padding-top:18px;border-top:3px solid var(--ramo)}
+.dores strong,.como strong{display:block;font-size:23px;font-weight:800;line-height:1.15;letter-spacing:-.02em}
+.dores li span,.como li span{display:block;margin-top:8px;color:var(--apoio)}
+.como ol{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+
+.servicos{background:var(--noite);color:#fff}
+.servicos .lead{color:var(--noite-texto)}
+.servicos :focus-visible{outline-color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:16px;margin-top:clamp(30px,4vw,56px)}
+.card{display:flex;flex-direction:column;gap:14px;padding:28px;border-radius:22px;background:var(--noite-cartao)}
+.card h3{font-size:27px;line-height:1.1}
+.card p{color:var(--noite-texto)}
+.card ul{display:grid;gap:8px}
+.card li{display:flex;gap:12px}
+.card li::before{content:"";flex:none;width:7px;height:13px;margin:4px 5px 0 6px;border:solid #e3c07f;border-width:0 3px 3px 0;transform:rotate(42deg)}
+.card .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:8px}
+.card .btn{flex:1 1 auto;border-color:#fff}
+.card .btn:hover,.card .claro{background:#fff;color:var(--tinta)}
+.card .claro:hover{background:var(--fundo)}
+
+.perguntas .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px 72px;align-items:start}
+.lista{border-top:2px solid var(--tinta)}
+details{border-bottom:1px solid var(--linha)}
+summary{display:flex;justify-content:space-between;gap:16px;padding:18px 0;font-size:20px;font-weight:700;line-height:1.3;list-style:none;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:26px;line-height:1;color:var(--ramo)}
+details[open] summary::after{content:"–"}
+details p{max-width:62ch;padding-bottom:20px;color:var(--apoio)}
+
+.cta-final{background:var(--fundo)}
+.cta-final p{max-width:56ch;margin:16px 0 28px;font-size:20px;line-height:1.45;color:#2f3b59}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;padding-block:32px 40px;font-size:16px;color:var(--apoio)}
+footer nav{display:flex;flex-wrap:wrap;gap:8px 22px}
+footer a{padding:6px 0}
+@media(max-width:800px){.perguntas .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header>
-  <div class="wrap"><nav aria-label="Principal">
-    <a class="logo" href="https://artisys.dev/"><img class="a" src="data:image/jpeg;base64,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" alt="Logo ArtiSys" width="42" height="42"><span>ArtiSys<small>Tecnologia para advocacia</small></span></a>
-    <div class="nav-links">
-      <a href="#servicos">Serviços</a><a href="#como-funciona">Como funciona</a><a href="#perguntas">Perguntas frequentes</a>
-    </div>
-    <a class="btn btn-wa" data-destino="whatsapp-geral" data-cta="topo" href="https://wa.me/5516982338805?text=Oi%2C%20sou%20advogado(a)%20e%20vi%20a%20p%C3%A1gina%20da%20ArtiSys%20para%20advocacia.%20Quero%20conhecer%20os%20servi%C3%A7os." target="_blank" rel="noopener">Falar no WhatsApp</a>
-  </nav></div>
+  <div class="wrap">
+    <a class="marca" href="https://artisys.dev/" aria-label="ArtiSys, site principal"><img src="/images/home/logo.webp" width="38" height="38" alt="">ArtiSys</a>
+    <nav aria-label="Principal">
+      <a href="#servicos">Serviços</a><a href="#como-funciona">Como funciona</a><a href="#perguntas">Perguntas</a>
+      <a data-destino="whatsapp-geral" data-cta="topo" href="https://wa.me/5516982338805?text=Oi%2C%20sou%20advogado(a)%20e%20vi%20a%20p%C3%A1gina%20da%20ArtiSys%20para%20advocacia.%20Quero%20conhecer%20os%20servi%C3%A7os." target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </div>
 </header>
 
-<main>
-<div class="hero">
-  <div class="wrap">
-    <span class="eyebrow">Para advogados e escritórios pequenos</span>
-    <h1>Site e sistema para <span class="hl">advogados</span>, sem mensalidade de sistema</h1>
-    <p>A ArtiSys monta o site jurídico do seu escritório e organiza prazos, clientes, documentos e financeiro em sistemas adaptados à sua rotina — instalados, configurados e com treinamento para a equipe usar sem complicação.</p>
-    <div class="hero-cta">
-      <a class="btn btn-wa" data-destino="whatsapp-geral" data-cta="hero" href="https://wa.me/5516982338805?text=Oi%2C%20sou%20advogado(a)%20e%20vi%20a%20p%C3%A1gina%20da%20ArtiSys%20para%20advocacia.%20Quero%20conhecer%20os%20servi%C3%A7os." target="_blank" rel="noopener">Conversar com a ArtiSys</a>
-      <a class="btn btn-ghost" data-destino="previa" href="https://artisys.dev/previa/advocacia-modelo/" target="_blank" rel="noopener">Ver prévia de site jurídico</a>
+<main id="conteudo">
+<div class="wrap">
+  <div class="hero-painel">
+    <div class="hero-texto">
+      <h1>Site e sistema para advogados, sem mensalidade de sistema</h1>
+      <p>A ArtiSys monta o site do seu escritório e organiza prazos, clientes, documentos e financeiro em sistemas adaptados à sua rotina. Tudo instalado, configurado e com treinamento para a equipe.</p>
+      <div class="hero-cta">
+        <a class="btn cheio" data-destino="whatsapp-geral" data-cta="hero" href="https://wa.me/5516982338805?text=Oi%2C%20sou%20advogado(a)%20e%20vi%20a%20p%C3%A1gina%20da%20ArtiSys%20para%20advocacia.%20Quero%20conhecer%20os%20servi%C3%A7os." target="_blank" rel="noopener">Conversar no WhatsApp</a>
+        <a class="btn" data-destino="previa" href="https://artisys.dev/previa/advocacia-modelo/" target="_blank" rel="noopener">Ver um site de exemplo</a>
+      </div>
     </div>
+    <figure class="hero-tela">
+      <figcaption>Site de exemplo, com advogado fictício</figcaption>
+      <img src="/images/home/advocacia-1440.webp" srcset="/images/home/advocacia-800.webp 800w, /images/home/advocacia-1440.webp 1440w" sizes="(max-width: 960px) 94vw, 620px" width="1440" height="900" alt="Página inicial do site de exemplo de um advogado fictício" fetchpriority="high">
+    </figure>
   </div>
 </div>
 
 <section class="dores" aria-labelledby="dores-titulo">
   <div class="wrap">
     <h2 id="dores-titulo">O que mais pesa no escritório pequeno</h2>
-    <p class="lead">Se alguma dessas situações faz parte da sua semana, existe um serviço abaixo para resolver — um de cada vez, no seu ritmo.</p>
+    <p class="lead">Se alguma dessas situações faz parte da sua semana, existe um serviço abaixo para resolver. Um de cada vez, no seu ritmo.</p>
     <ul>
       <li><strong>Medo de perder prazo</strong><span>Prazos em planilha, agenda de papel e cabeça: qualquer descuido vira risco para o cliente e para você.</span></li>
       <li><strong>Indicação que esfria</strong><span>Quem é indicado procura seu nome no Google e não encontra um site sóbrio com áreas de atuação e OAB.</span></li>
@@ -169,71 +198,66 @@ footer a{color:#dbe2f5}
   </div>
 </section>
 
-<section id="servicos" aria-labelledby="servicos-titulo">
+<section id="servicos" class="servicos" aria-labelledby="servicos-titulo">
   <div class="wrap">
     <h2 id="servicos-titulo">Serviços da ArtiSys para advocacia</h2>
     <p class="lead">Cada serviço é implantado e adaptado ao seu escritório. Chame no WhatsApp pelo serviço que faz sentido hoje e receba a proposta completa.</p>
     <div class="grid">
 
       <article class="card">
-        <span class="tag">Presença profissional</span>
         <h3>Site jurídico personalizado</h3>
-        <p>Site sóbrio e elegante com seu nome, foto, áreas de atuação, número da OAB, cidade e botão direto para o seu WhatsApp — em linguagem informativa, do jeito que a advocacia pede.</p>
+        <p>Site sóbrio e elegante com seu nome, foto, áreas de atuação, número da OAB, cidade e botão direto para o seu WhatsApp, em linguagem informativa, do jeito que a advocacia pede.</p>
         <ul>
           <li>Áreas de atuação e sobre o escritório</li>
           <li>Como funciona o atendimento e perguntas frequentes</li>
           <li>Domínio no seu nome e página pronta para o Google</li>
         </ul>
         <div class="actions">
-          <a class="btn btn-card" data-destino="previa" href="https://artisys.dev/previa/advocacia-modelo/" target="_blank" rel="noopener">Ver a prévia</a>
-          <a class="btn btn-card" data-destino="whatsapp-site" data-cta="servico-site" href="https://wa.me/5516982338805?text=Oi%2C%20vi%20a%20p%C3%A1gina%20da%20ArtiSys%20para%20advocacia%20e%20quero%20um%20site%20jur%C3%ADdico%20personalizado." target="_blank" rel="noopener">Quero meu site</a>
+          <a class="btn" data-destino="previa" href="https://artisys.dev/previa/advocacia-modelo/" target="_blank" rel="noopener">Ver a prévia</a>
+          <a class="btn claro" data-destino="whatsapp-site" data-cta="servico-site" href="https://wa.me/5516982338805?text=Oi%2C%20vi%20a%20p%C3%A1gina%20da%20ArtiSys%20para%20advocacia%20e%20quero%20um%20site%20jur%C3%ADdico%20personalizado." target="_blank" rel="noopener">Quero meu site</a>
         </div>
       </article>
 
       <article class="card">
-        <span class="tag">Controle de prazos</span>
         <h3>Prazos, agenda e clientes</h3>
-        <p>Sistema de controle de prazos de advocacia com alertas de vencimento, agenda de audiências e cadastro de clientes e processos — para nada depender só da memória.</p>
+        <p>Sistema de controle de prazos de advocacia com alertas de vencimento, agenda de audiências e cadastro de clientes e processos, para nada depender só da memória.</p>
         <ul>
           <li>Alertas de prazo de hoje, amanhã e da semana</li>
           <li>Agenda de audiências e compromissos da equipe</li>
           <li>Busca rápida por cliente, processo e responsável</li>
         </ul>
         <div class="actions">
-          <a class="btn btn-card" data-destino="whatsapp-prazos" data-cta="servico-prazos" href="https://wa.me/5516982338805?text=Oi%2C%20vi%20a%20p%C3%A1gina%20da%20ArtiSys%20para%20advocacia%20e%20quero%20o%20controle%20de%20prazos%2C%20agenda%20e%20clientes." target="_blank" rel="noopener">Organizar meus prazos</a>
+          <a class="btn claro" data-destino="whatsapp-prazos" data-cta="servico-prazos" href="https://wa.me/5516982338805?text=Oi%2C%20vi%20a%20p%C3%A1gina%20da%20ArtiSys%20para%20advocacia%20e%20quero%20o%20controle%20de%20prazos%2C%20agenda%20e%20clientes." target="_blank" rel="noopener">Organizar meus prazos</a>
         </div>
       </article>
 
       <article class="card">
-        <span class="tag">Gestão do escritório</span>
         <h3>Gestão completa do escritório pequeno</h3>
-        <p>Sistema para escritório de advocacia com prazos, financeiro de honorários, documentos por processo e permissões por usuário — advogado, secretária e estagiário, cada um no seu acesso.</p>
+        <p>Sistema para escritório de advocacia com prazos, financeiro de honorários, documentos por processo e permissões por usuário: advogado, secretária e estagiário, cada um no seu acesso.</p>
         <ul>
           <li>Honorários, parcelas, inadimplência e custas</li>
           <li>Documentos organizados por processo</li>
           <li>Relatórios simples para enxergar o escritório</li>
         </ul>
         <div class="actions">
-          <a class="btn btn-card" data-destino="whatsapp-gestao" data-cta="servico-gestao" href="https://wa.me/5516982338805?text=Oi%2C%20vi%20a%20p%C3%A1gina%20da%20ArtiSys%20para%20advocacia%20e%20quero%20a%20gest%C3%A3o%20completa%20do%20escrit%C3%B3rio." target="_blank" rel="noopener">Gerir meu escritório</a>
+          <a class="btn claro" data-destino="whatsapp-gestao" data-cta="servico-gestao" href="https://wa.me/5516982338805?text=Oi%2C%20vi%20a%20p%C3%A1gina%20da%20ArtiSys%20para%20advocacia%20e%20quero%20a%20gest%C3%A3o%20completa%20do%20escrit%C3%B3rio." target="_blank" rel="noopener">Gerir meu escritório</a>
         </div>
       </article>
 
       <article class="card">
-        <span class="tag">Documentos</span>
         <h3>Gerador de documentos por modelos</h3>
-        <p>Procuração, contrato de honorários e declarações gerados a partir dos modelos do seu escritório, preenchidos por entrevista guiada — sem resíduo do cliente anterior e sem copiar e colar.</p>
+        <p>Procuração, contrato de honorários e declarações gerados a partir dos modelos do seu escritório, preenchidos por entrevista guiada, sem resíduo do cliente anterior e sem copiar e colar.</p>
         <ul>
           <li>Modelos do próprio escritório, padronizados</li>
           <li>Documento pronto em PDF ou Word</li>
           <li>Opção de o cliente preencher e assinar pelo celular</li>
         </ul>
         <div class="actions">
-          <a class="btn btn-card" data-destino="whatsapp-documentos" data-cta="servico-documentos" href="https://wa.me/5516982338805?text=Oi%2C%20vi%20a%20p%C3%A1gina%20da%20ArtiSys%20para%20advocacia%20e%20quero%20o%20gerador%20de%20documentos%20por%20modelos." target="_blank" rel="noopener">Automatizar documentos</a>
+          <a class="btn claro" data-destino="whatsapp-documentos" data-cta="servico-documentos" href="https://wa.me/5516982338805?text=Oi%2C%20vi%20a%20p%C3%A1gina%20da%20ArtiSys%20para%20advocacia%20e%20quero%20o%20gerador%20de%20documentos%20por%20modelos." target="_blank" rel="noopener">Automatizar documentos</a>
         </div>
       </article>
 
       <article class="card">
-        <span class="tag">Relacionamento</span>
         <h3>Portal do cliente</h3>
         <p>Área do cliente para acompanhar o andamento do processo em linguagem simples, próximos passos, documentos compartilhados e vencimentos de honorários.</p>
         <ul>
@@ -242,12 +266,11 @@ footer a{color:#dbe2f5}
           <li>Menos perguntas repetidas no WhatsApp</li>
         </ul>
         <div class="actions">
-          <a class="btn btn-card" data-destino="whatsapp-portal" data-cta="servico-portal" href="https://wa.me/5516982338805?text=Oi%2C%20vi%20a%20p%C3%A1gina%20da%20ArtiSys%20para%20advocacia%20e%20quero%20o%20portal%20do%20cliente." target="_blank" rel="noopener">Quero o portal</a>
+          <a class="btn claro" data-destino="whatsapp-portal" data-cta="servico-portal" href="https://wa.me/5516982338805?text=Oi%2C%20vi%20a%20p%C3%A1gina%20da%20ArtiSys%20para%20advocacia%20e%20quero%20o%20portal%20do%20cliente." target="_blank" rel="noopener">Quero o portal</a>
         </div>
       </article>
 
       <article class="card">
-        <span class="tag">Atendimento</span>
         <h3>Organização do primeiro atendimento</h3>
         <p>Registro e acompanhamento de quem procura o escritório por indicação, Instagram ou WhatsApp: origem do contato, lembrete de retorno, agendamento e histórico por pessoa.</p>
         <ul>
@@ -256,7 +279,7 @@ footer a{color:#dbe2f5}
           <li>Histórico completo de cada atendimento</li>
         </ul>
         <div class="actions">
-          <a class="btn btn-card" data-destino="whatsapp-crm" data-cta="servico-crm" href="https://wa.me/5516982338805?text=Oi%2C%20vi%20a%20p%C3%A1gina%20da%20ArtiSys%20para%20advocacia%20e%20quero%20organizar%20o%20primeiro%20atendimento." target="_blank" rel="noopener">Organizar o atendimento</a>
+          <a class="btn claro" data-destino="whatsapp-crm" data-cta="servico-crm" href="https://wa.me/5516982338805?text=Oi%2C%20vi%20a%20p%C3%A1gina%20da%20ArtiSys%20para%20advocacia%20e%20quero%20organizar%20o%20primeiro%20atendimento." target="_blank" rel="noopener">Organizar o atendimento</a>
         </div>
       </article>
 
@@ -277,31 +300,32 @@ footer a{color:#dbe2f5}
   </div>
 </section>
 
-<section id="perguntas" class="faq" aria-labelledby="faq-titulo">
+<section id="perguntas" class="perguntas" aria-labelledby="faq-titulo">
   <div class="wrap">
-    <h2 id="faq-titulo">Perguntas frequentes</h2>
-    <p class="lead">O essencial antes de chamar no WhatsApp.</p>
+    <h2 id="faq-titulo">Antes de chamar no WhatsApp</h2>
+    <div class="lista">
     <details><summary>A ArtiSys faz site para advogado?</summary><p>Sim. Site jurídico personalizado com nome, áreas de atuação, número da OAB, cidade e contato, em linguagem informativa e sóbria. Veja a <a data-destino="previa" href="https://artisys.dev/previa/advocacia-modelo/" target="_blank" rel="noopener">prévia demonstrativa</a> e imagine com os seus dados.</p></details>
     <details><summary>O sistema tem mensalidade?</summary><p>Os sistemas da ArtiSys são implantados para o escritório sem mensalidade de sistema. Custos de terceiros, como o domínio do site, ficam no seu nome e são explicados na proposta.</p></details>
-    <details><summary>Roda no computador do escritório ou online?</summary><p>Dos dois jeitos, conforme a rotina da equipe. A ArtiSys instala, adapta e treina o uso — você não precisa lidar com a parte técnica.</p></details>
+    <details><summary>Roda no computador do escritório ou online?</summary><p>Dos dois jeitos, conforme a rotina da equipe. A ArtiSys instala, adapta e treina o uso. Você não precisa lidar com a parte técnica.</p></details>
     <details><summary>Preciso trocar tudo de uma vez?</summary><p>Não. A maioria começa pelo site ou pelo controle de prazos e adiciona os outros serviços quando faz sentido. Cada serviço funciona sozinho.</p></details>
     <details><summary>Como peço uma proposta?</summary><p>Chame no WhatsApp pelo botão desta página, conte como o escritório trabalha hoje e receba a proposta do serviço mais adequado.</p></details>
+    </div>
   </div>
 </section>
 
 <section class="cta-final" aria-labelledby="cta-titulo">
   <div class="wrap">
     <h2 id="cta-titulo">Seu escritório organizado, com a sua cara</h2>
-    <p>Conte para a ArtiSys como você trabalha hoje e receba a proposta do serviço certo para o seu momento — site, prazos, gestão, documentos, portal ou atendimento.</p>
-    <a class="btn btn-wa" data-destino="whatsapp-geral" data-cta="final" href="https://wa.me/5516982338805?text=Oi%2C%20sou%20advogado(a)%20e%20vi%20a%20p%C3%A1gina%20da%20ArtiSys%20para%20advocacia.%20Quero%20conhecer%20os%20servi%C3%A7os." target="_blank" rel="noopener">Falar com a ArtiSys no WhatsApp</a>
+    <p>Conte para a ArtiSys como você trabalha hoje e receba a proposta do serviço certo para o seu momento: site, prazos, gestão, documentos, portal ou atendimento.</p>
+    <a class="btn cheio" data-destino="whatsapp-geral" data-cta="final" href="https://wa.me/5516982338805?text=Oi%2C%20sou%20advogado(a)%20e%20vi%20a%20p%C3%A1gina%20da%20ArtiSys%20para%20advocacia.%20Quero%20conhecer%20os%20servi%C3%A7os." target="_blank" rel="noopener">Falar com a ArtiSys no WhatsApp</a>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <span><img src="data:image/jpeg;base64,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" alt="Logo ArtiSys" width="30" height="30" style="border-radius:8px;vertical-align:middle;margin-right:8px">ArtiSys — tecnologia para pequenas empresas e profissionais. Ribeirão Preto/SP, atendimento para todo o Brasil.</span>
-    <span><a href="https://artisys.dev/">artisys.dev</a> · <a href="mailto:sistema.artisys@gmail.com">sistema.artisys@gmail.com</a></span>
+    <span>ArtiSys · Ribeirão Preto, SP. Atendimento para todo o Brasil.</span>
+    <nav aria-label="Páginas da ArtiSys"><a href="https://artisys.dev/">Página inicial</a><a href="https://artisys.dev/links/">Canais oficiais</a><a href="mailto:sistema.artisys@gmail.com">sistema.artisys@gmail.com</a></nav>
   </div>
 </footer>
 
